@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Public - Plateforme Appels d'Offres Mauritanie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2d5a27, #4CAF50);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Calls Grid */
+        .calls-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a237e;
+        }
+
+        .call-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .call-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            border-left: 4px solid #4CAF50;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .call-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .call-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .call-ref {
+            font-weight: 600;
+            color: #2d5a27;
+            font-size: 0.9rem;
+        }
+
+        .call-date {
+            background: #e8f5e8;
+            color: #2d5a27;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .call-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a237e;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .call-organization {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .call-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .call-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: #2d5a27;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3c13;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2d5a27;
+            border: 1px solid #2d5a27;
+        }
+
+        .btn-outline:hover {
+            background: #2d5a27;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* Results Section */
+        .results-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #1a237e;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-closed {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+
+        .status-awarded {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a237e;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #283593;
+            margin-top: 2rem;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a237e;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .call-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Plateforme Appels d'Offres Mauritanie</h1>
+                <p>Transparence • Égalité • Confiance</p>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#appels">Appels d'offres</a></li>
+                    <li><a href="#attributions">Attributions</a></li>
+                    <li><a href="#statistiques">Statistiques</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Marchés Publics Transparents</h2>
+            <p>Accédez à tous les appels d'offres publics en Mauritanie. Consultation libre et gratuite pour tous les citoyens et entreprises.</p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h3 style="margin-bottom: 1rem; color: #1a237e;">Rechercher un appel d'offres</h3>
+            <div class="search-form">
+                <div class="form-group">
+                    <label>Mots-clés</label>
+                    <input type="text" placeholder="Ex: construction, informatique, santé...">
+                </div>
+                <div class="form-group">
+                    <label>Secteur</label>
+                    <select>
+                        <option value="">Tous les secteurs</option>
+                        <option value="btp">BTP</option>
+                        <option value="informatique">Informatique</option>
+                        <option value="sante">Santé</option>
+                        <option value="education">Éducation</option>
+                        <option value="energie">Énergie</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date de publication</label>
+                    <select>
+                        <option value="">Toutes les dates</option>
+                        <option value="7">7 derniers jours</option>
+                        <option value="30">30 derniers jours</option>
+                        <option value="90">3 derniers mois</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary">Rechercher</button>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value">58</div>
+                <div class="stat-label">Appels d'offres cette année</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Appels actifs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">142</div>
+                <div class="stat-label">Entreprises enregistrées</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">92%</div>
+                <div class="stat-label">Taux de transparence</div>
+            </div>
+        </div>
+
+        <!-- Appels d'offres Actifs -->
+        <section class="calls-section" id="appels">
+            <div class="section-header">
+                <h2 class="section-title">Appels d'offres Actifs</h2>
+                <a href="#" class="btn btn-outline">Voir tous les appels</a>
+            </div>
+
+            <div class="call-grid">
+                <!-- Appel 1 -->
+                <div class="call-card">
+                    <div class="call-header">
+                        <div class="call-ref">AO-2023-058</div>
+                        <div class="call-date">Clôture: 20/05/2023</div>
+                    </div>
+                    <h3 class="call-title">Fourniture de matériel informatique pour les écoles primaires</h3>
+                    <div class="call-organization">Ministère de l'Éducation Nationale</div>
+                    <div class="call-meta">
+                        <span>Secteur: Informatique</span>
+                        <span class="status-badge status-active">Actif</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCallDetails('AO-2023-058')">Voir détails</button>
+                        <button class="btn btn-outline btn-sm">Télécharger</button>
+                    </div>
+                </div>
+
+                <!-- Appel 2 -->
+                <div class="call-card">
+                    <div class="call-header">
+                        <div class="call-ref">AO-2023-057</div>
+                        <div class="call-date">Clôture: 18/05/2023</div>
+                    </div>
+                    <h3 class="call-title">Construction d'un centre de santé à Nouadhibou</h3>
+                    <div class="call-organization">Ministère de la Santé</div>
+                    <div class="call-meta">
+                        <span>Secteur: BTP</span>
+                        <span class="status-badge status-active">Actif</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCallDetails('AO-2023-057')">Voir détails</button>
+                        <button class="btn btn-outline btn-sm">Télécharger</button>
+                    </div>
+                </div>
+
+                <!-- Appel 3 -->
+                <div class="call-card">
+                    <div class="call-header">
+                        <div class="call-ref">AO-2023-055</div>
+                        <div class="call-date">Clôture: 25/05/2023</div>
+                    </div>
+                    <h3 class="call-title">Fourniture de mobiliers scolaires pour 50 écoles</h3>
+                    <div class="call-organization">Ministère de l'Éducation Nationale</div>
+                    <div class="call-meta">
+                        <span>Secteur: Éducation</span>
+                        <span class="status-badge status-active">Actif</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCallDetails('AO-2023-055')">Voir détails</button>
+                        <button class="btn btn-outline btn-sm">Télécharger</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appels d'offres Récent -->
+        <section class="calls-section">
+            <div class="section-header">
+                <h2 class="section-title">Appels d'offres Récemment Clôturés</h2>
+                <a href="#" class="btn btn-outline">Voir l'historique</a>
+            </div>
+
+            <div class="call-grid">
+                <!-- Appel Clôturé 1 -->
+                <div class="call-card">
+                    <div class="call-header">
+                        <div class="call-ref">AO-2023-056</div>
+                        <div class="call-date">Clôturé: 15/05/2023</div>
+                    </div>
+                    <h3 class="call-title">Maintenance du réseau électrique de Nouakchott</h3>
+                    <div class="call-organization">SONELEC</div>
+                    <div class="call-meta">
+                        <span>Secteur: Énergie</span>
+                        <span class="status-badge status-closed">Clôturé</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCallDetails('AO-2023-056')">Voir détails</button>
+                        <button class="btn btn-outline btn-sm">Télécharger</button>
+                    </div>
+                </div>
+
+                <!-- Appel Clôturé 2 -->
+                <div class="call-card">
+                    <div class="call-header">
+                        <div class="call-ref">AO-2023-054</div>
+                        <div class="call-date">Clôturé: 10/05/2023</div>
+                    </div>
+                    <h3 class="call-title">Réhabilitation de la route nationale RN1</h3>
+                    <div class="call-organization">Ministère de l'Équipement</div>
+                    <div class="call-meta">
+                        <span>Secteur: BTP</span>
+                        <span class="status-badge status-closed">Clôturé</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCallDetails('AO-2023-054')">Voir détails</button>
+                        <button class="btn btn-outline btn-sm">Télécharger</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attributions -->
+        <section class="calls-section" id="attributions">
+            <div class="section-header">
+                <h2 class="section-title">Attributions de Marchés</h2>
+                <a href="#" class="btn btn-outline">Voir toutes les attributions</a>
+            </div>
+
+            <div class="results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence AO</th>
+                            <th>Intitulé</th>
+                            <th>Entreprise attributaire</th>
+                            <th>Montant (MRO)</th>
+                            <th>Date attribution</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AO-2023-048</td>
+                            <td>Réhabilitation route nationale</td>
+                            <td>SARL Mauritanie BTP</td>
+                            <td>125,000,000</td>
+                            <td>08/05/2023</td>
+                            <td><span class="status-badge status-awarded">Définitif</span></td>
+                        </tr>
+                        <tr>
+                            <td>AO-2023-042</td>
+                            <td>Équipement hôpital régional</td>
+                            <td>STE Médicale Mauritanie</td>
+                            <td>85,500,000</td>
+                            <td>02/05/2023</td>
+                            <td><span class="status-badge status-awarded">Définitif</span></td>
+                        </tr>
+                        <tr>
+                            <td>AO-2023-035</td>
+                            <td>Fourniture livres scolaires</td>
+                            <td>LIBRAIRIE NATIONALE</td>
+                            <td>45,200,000</td>
+                            <td>15/04/2023</td>
+                            <td><span class="status-badge status-awarded">Définitif</span></td>
+                        </tr>
+                        <tr>
+                            <td>AO-2023-028</td>
+                            <td>Maintenance véhicules état</td>
+                            <td>AUTO PLUS SARL</td>
+                            <td>32,800,000</td>
+                            <td>28/03/2023</td>
+                            <td><span class="status-badge status-awarded">Définitif</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Plateforme Appels d'Offres</h3>
+                <p>Service de digitalisation des marchés publics de la République Islamique de Mauritanie</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens utiles</h3>
+                <a href="#appels">Appels d'offres actifs</a>
+                <a href="#attributions">Attributions de marchés</a>
+                <a href="#">Guide du soumissionnaire</a>
+                <a href="#">Réglementation</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="mailto:contact@marches.mr">contact@marches.mr</a>
+                <a href="tel:+22212345678">+222 12 34 56 78</a>
+                <p>Ministère des Finances<br>Nouakchott, Mauritanie</p>
+            </div>
+            <div class="footer-section">
+                <h3>Transparence</h3>
+                <a href="#">Statistiques</a>
+                <a href="#">Rapports annuels</a>
+                <a href="#">Audits</a>
+                <a href="#">Données ouvertes</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Plateforme Numérique des Marchés Publics Mauritaniens. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Modal Détails Appel d'Offres -->
+    <div id="callModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalCallTitle">Détails de l'appel d'offres</h3>
+                <button class="close-btn" onclick="closeCallDetails()">&times;</button>
+            </div>
+            <div id="modalCallContent">
+                <!-- Le contenu sera chargé dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des appels d'offres
+        const callsData = {
+            'AO-2023-058': {
+                title: 'Fourniture de matériel informatique pour les écoles primaires',
+                organization: 'Ministère de l\'Éducation Nationale',
+                reference: 'AO-2023-058',
+                sector: 'Informatique',
+                closingDate: '20/05/2023 à 17:00',
+                openingDate: '22/05/2023 à 10:00',
+                budget: '75,000,000 MRO',
+                description: 'Fourniture de 500 ordinateurs fixes, 100 ordinateurs portables, et périphériques associés pour équiper les écoles primaires des régions de Nouakchott, Nouadhibou et Rosso.',
+                documents: [
+                    'Cahier des charges techniques',
+                    'Cahier des clauses administratives',
+                    'Formulaire de soumission',
+                    'Plan de déploiement'
+                ],
+                contact: 'Direction des Marchés Publics - Ministère de l\'Éducation'
+            },
+            'AO-2023-057': {
+                title: 'Construction d\'un centre de santé à Nouadhibou',
+                organization: 'Ministère de la Santé',
+                reference: 'AO-2023-057',
+                sector: 'BTP',
+                closingDate: '18/05/2023 à 17:00',
+                openingDate: '20/05/2023 à 09:00',
+                budget: '220,000,000 MRO',
+                description: 'Construction d\'un centre de santé de référence à Nouadhibou comprenant consultation, urgences, laboratoire, et pharmacie. Superficie totale: 1,200 m².',
+                documents: [
+                    'Plans architecturaux',
+                    'Cahier des charges techniques',
+                    'Devis descriptif',
+                    'Règlement de consultation'
+                ],
+                contact: 'Cellule Marchés Publics - Ministère de la Santé'
+            },
+            'AO-2023-055': {
+                title: 'Fourniture de mobiliers scolaires pour 50 écoles',
+                organization: 'Ministère de l\'Éducation Nationale',
+                reference: 'AO-2023-055',
+                sector: 'Éducation',
+                closingDate: '25/05/2023 à 17:00',
+                openingDate: '27/05/2023 à 14:00',
+                budget: '45,000,000 MRO',
+                description: 'Fourniture et installation de mobiliers scolaires (bureaux, chaises, tableaux, armoires) pour 50 écoles réparties sur l\'ensemble du territoire national.',
+                documents: [
+                    'Spécifications techniques',
+                    'Quantitatif détaillé',
+                    'Calendrier de livraison',
+                    'Modalités de paiement'
+                ],
+                contact: 'Service des Équipements Scolaires'
+            },
+            'AO-2023-056': {
+                title: 'Maintenance du réseau électrique de Nouakchott',
+                organization: 'SONELEC',
+                reference: 'AO-2023-056',
+                sector: 'Énergie',
+                closingDate: '15/05/2023 à 17:00',
+                openingDate: '17/05/2023 à 14:00',
+                budget: '95,000,000 MRO',
+                description: 'Contrat de maintenance préventive et corrective du réseau électrique moyenne tension de la ville de Nouakchott pour une durée de 24 mois.',
+                documents: [
+                    'Cahier des charges techniques',
+                    'Plan du réseau',
+                    'Grille tarifaire',
+                    'Clauses contractuelles'
+                ],
+                contact: 'Direction Technique - SONELEC'
+            }
+        };
+
+        // Fonctions pour la modal
+        function openCallDetails(callRef) {
+            const call = callsData[callRef];
+            if (call) {
+                document.getElementById('modalCallTitle').textContent = call.title;
+                document.getElementById('modalCallContent').innerHTML = `
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><strong>Référence:</strong> ${call.reference}</p>
+                        <p><strong>Organisme:</strong> ${call.organization}</p>
+                        <p><strong>Secteur:</strong> ${call.sector}</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><strong>Date limite de soumission:</strong> ${call.closingDate}</p>
+                        <p><strong>Date d'ouverture des plis:</strong> ${call.openingDate}</p>
+                        <p><strong>Budget estimatif:</strong> ${call.budget}</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: #1a237e;">Description</h4>
+                        <p>${call.description}</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: #1a237e;">Documents à télécharger</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            ${call.documents.map(doc => `
+                                <li style="padding: 0.3rem 0; display: flex; align-items: center;">
+                                    <span style="margin-right: 0.5rem;">📎</span>
+                                    ${doc} <button class="btn btn-outline btn-sm" style="margin-left: 1rem;">Télécharger</button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 1rem; border-radius: 4px;">
+                        <p><strong>Contact:</strong> ${call.contact}</p>
+                        <p><strong>Email:</strong> contact@marches.mr</p>
+                        <p><strong>Téléphone:</strong> +222 12 34 56 78</p>
+                    </div>
+                `;
+                document.getElementById('callModal').style.display = 'flex';
+            }
+        }
+
+        function closeCallDetails() {
+            document.getElementById('callModal').style.display = 'none';
+        }
+
+        // Fermer la modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('callModal');
+            if (event.target === modal) {
+                closeCallDetails();
+            }
+        }
+
+        // Recherche simplifiée
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Recherche en cours... Cette fonctionnalité sera implémentée dans la version complète.');
+        });
+    </script>
+</body>
+</html>
